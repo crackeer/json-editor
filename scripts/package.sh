@@ -11,7 +11,7 @@ VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
 ARCH="$(uname -m)"
 DIST_DIR="$ROOT_DIR/dist"
 APP_DIR="$DIST_DIR/$APP_NAME.app"
-DMG_PATH="$DIST_DIR/JSON编辑器-$VERSION-macos-$ARCH.dmg"
+DMG_PATH="$DIST_DIR/JSON-Editor-$VERSION-macos-$ARCH.dmg"
 
 echo "==> 构建 release（v${VERSION}）"
 cargo build --release
