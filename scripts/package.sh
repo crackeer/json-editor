@@ -8,9 +8,10 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
 VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
+ARCH="$(uname -m)"
 DIST_DIR="$ROOT_DIR/dist"
 APP_DIR="$DIST_DIR/$APP_NAME.app"
-DMG_PATH="$DIST_DIR/JSON编辑器-$VERSION-macos.dmg"
+DMG_PATH="$DIST_DIR/JSON编辑器-$VERSION-macos-$ARCH.dmg"
 
 echo "==> 构建 release（v${VERSION}）"
 cargo build --release
